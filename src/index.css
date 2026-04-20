@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000000;
+  --color-surface: #050505;
+  --color-surface-hover: #111111;
+  --color-primary: #00f0ff;
+  --color-now: #00ff00;
+  --color-next: #ffea00;
+  --color-archive: #ff003c;
+  --color-muted: #222222;
+  --color-border: #333333;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: #00f0ff;
+  font-family: 'Courier New', Courier, monospace;
+  -webkit-font-smoothing: none;
+  text-transform: uppercase;
+}
+
+/* CRT Scanline Effect */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 999;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.panel-glow {
+  box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.glitch-text {
+  text-shadow: 2px 0 var(--color-archive), -2px 0 var(--color-primary);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--color-bg); border-left: 1px solid var(--color-border); }
+::-webkit-scrollbar-thumb { background: var(--color-muted); border: 1px solid var(--color-primary); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
